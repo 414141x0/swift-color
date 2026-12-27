@@ -12,7 +12,7 @@ let package = Package(
     products: [.library(name: "ColorKit", targets: ["ColorKit"]), .library(name: "ColorKitGPU", targets: ["ColorKitGPU"])],
     dependencies: [
         .package(url: "https://github.com/414141x0/swift-simd.git", from: "0.3.1"),
-        .package(url: "https://github.com/414141x0/swift-gpu.git", from: "0.4.0"),
+        .package(url: "https://github.com/414141x0/swift-gpu.git", .upToNextMinor(from: "0.5.0")),
     ],
     targets: [
         .target(name: "ColorKit", dependencies: [.product(name: "SIMDKit", package: "swift-simd")], swiftSettings: settings),

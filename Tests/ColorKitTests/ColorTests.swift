@@ -90,8 +90,8 @@ private let known: [(name: String, space: ColorSpace, off: Float)] = [
         }
     }
     @Test func `the GPU says the same`() throws {
-        guard var gpu = try? MetalDevice() else { return }
-        let converter = try ColorConverter(&gpu)
+        guard let gpu = try? MetalDevice() else { return }
+        let converter = try ColorConverter(gpu)
         let colors = (0..<512).map { i -> SIMD4<Float> in
             let r = Float(i % 8), g = Float(i / 8 % 8), b = Float(i / 64)
             return SIMD4(r / 7, g / 7, b / 7, 1)
@@ -100,10 +100,9 @@ private let known: [(name: String, space: ColorSpace, off: Float)] = [
             for t in [ColorTransform(from: .sRGB, to: k.space), ColorTransform(from: k.space, to: .displayP3)] {
                 var a = colors
                 if t != ColorTransform(from: .sRGB, to: k.space) { var s = a.mutableSpan; ColorTransform(from: .sRGB, to: k.space).convert(&s) }
-                let b = try gpu.makeBuffer(byteCount: 8192)
-                try gpu.write(a.span.bytes, to: b, at: 0)
-                try gpu.wait(for: gpu.submit([converter.job(for: b, count: 512, as: .floats, t)]))
-                let there = try gpu.values(of: b, count: 512, repeating: SIMD4<Float>.zero)
+                let b = try gpu.makeArray(a.span)
+                try gpu.wait(for: gpu.submit { c throws(GPUError) in try c.run(converter.job(for: b.bound(to: UInt8.self), count: 512, as: .floats, t)) })
+                let there = try gpu.values(of: b, repeating: SIMD4<Float>.zero)
                 var s = a.mutableSpan
                 t.convert(&s)
                 let size: Float = k.name == "lab" || k.name == "luv" || hue(k.name) != nil ? 100 : 1
