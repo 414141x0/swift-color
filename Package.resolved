@@ -1,0 +1,24 @@
+{
+  "originHash" : "657e1ecd0fcce65210eba71f7faf6db9a7b8982fb79c319fd492cb778bd145e6",
+  "pins" : [
+    {
+      "identity" : "swift-gpu",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/414141x0/swift-gpu.git",
+      "state" : {
+        "revision" : "e3f7230522fa5ac41c516e4d059a6fe77c8e7856",
+        "version" : "0.4.0"
+      }
+    },
+    {
+      "identity" : "swift-simd",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/414141x0/swift-simd.git",
+      "state" : {
+        "revision" : "e0aa9085bbce88404ef5d098ba2ac3fc4b138cca",
+        "version" : "0.3.1"
+      }
+    }
+  ],
+  "version" : 3
+}
