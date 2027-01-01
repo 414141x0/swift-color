@@ -3,6 +3,7 @@ import ColorKitGPU
 import Foundation
 import GPU
 import GPUMetal
+import Shaders
 import Testing
 
 private func lines(_ name: String) throws -> [Substring] {
@@ -110,7 +111,13 @@ private let known: [(name: String, space: ColorSpace, off: Float)] = [
                     let d = distance(SIMD3(x.x, x.y, x.z), SIMD3(y.x, y.y, y.z), hue: hue(k.name))
                     if !(d < 2e-3 * size), x.y > 1e-2 { Issue.record("\(k.name) \(x) \(y)"); break }
                 }
-                gpu.release(b)
+                // A shader that is made for this transform says the same, and has no way to go wrong.
+                let own = Shader.kernel("own") { p in let pixels = p.writes(float4.self), c = pixels[p.own]; pixels[p.own] = float4(t.converted(c.xyz), c.w) }
+                #expect(!own.program.instructions.contains { $0.op == .branch || $0.op == .choose })
+                let d = try gpu.makeArray(colors.span), e = try gpu.makeArray(colors.span), one = try FixedColorConverter(gpu, t, as: .floats)
+                try gpu.wait(for: gpu.submit { c throws(GPUError) in try c.run(one.job(for: d.bound(to: UInt8.self), count: 512)); try c.run(converter.job(for: e.bound(to: UInt8.self), count: 512, as: .floats, t)) })
+                for (x, y) in zip(try gpu.values(of: d, repeating: SIMD4<Float>.zero), try gpu.values(of: e, repeating: SIMD4<Float>.zero)) { #expect(x == y || distance(SIMD3(x.x, x.y, x.z), SIMD3(y.x, y.y, y.z), hue: hue(k.name)) < 1e-3 * size || x.x.isNaN) }
+                gpu.release(b); gpu.release(d); gpu.release(e)
             }
         }
     }

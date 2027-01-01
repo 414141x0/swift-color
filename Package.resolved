@@ -1,13 +1,22 @@
 {
-  "originHash" : "934a50977e42341834f870dfda7e4277ed16b48d456167966ed3e52f2af5c464",
+  "originHash" : "bd6439b90696650cbcd72fde87cc7a257fb8608ae89ac7face7fda0ce9d7b259",
   "pins" : [
     {
       "identity" : "swift-gpu",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/414141x0/swift-gpu.git",
       "state" : {
-        "revision" : "8c17bce218a95838ff5c5c45420ec31725d3cd6e",
-        "version" : "0.6.0"
+        "revision" : "11890d805df13dc28aed8bb1c9a683c022ff9eaa",
+        "version" : "0.7.0"
+      }
+    },
+    {
+      "identity" : "swift-shaders",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/414141x0/swift-shaders.git",
+      "state" : {
+        "revision" : "e7a355592866baf41347f74a51559bf2d2ff995f",
+        "version" : "0.1.1"
       }
     },
     {
@@ -17,6 +26,15 @@
       "state" : {
         "revision" : "6aadd0289f23a95ee81f46094db1b03241ce7a81",
         "version" : "0.6.0"
+      }
+    },
+    {
+      "identity" : "swift-sync",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/414141x0/swift-sync",
+      "state" : {
+        "revision" : "caaf5fe34189416a2aa48ee43086c3d503fc1f18",
+        "version" : "0.2.1"
       }
     }
   ],

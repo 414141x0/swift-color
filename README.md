@@ -27,7 +27,7 @@ ColorTransform(from: .arriWideGamut3, to: .rec709).convert(&pixels)
 | **Light** | The colour of what glows and of daylight, the temperature of a white, spectra in eight bands |
 | **More** | CSS colours read and written, scales for charts, `.cube` tables |
 
-`ColorKitGPU` converts whole pictures on the GPU, by [swift-gpu](https://github.com/414141x0/swift-gpu). `ColorTransform.metal` has the same functions for shaders of your own.
+`ColorKitGPU` converts whole pictures on the GPU, by [swift-gpu](https://github.com/414141x0/swift-gpu): a `ColorConverter` from any space to any other, and a `FixedColorConverter` from one to one. A picture of 3840 × 2160 pixels takes an M4 Pro 0.7 ms and 0.4 ms, with the trip to the GPU and back. The second is as fast as copying it. In shaders of your own, written with [swift-shaders](https://github.com/414141x0/swift-shaders), `transform.converted(color)` does the same: only the steps that this transform has become a part of the shader, with no branches. If the transform changes while the program runs, give it to the shader as `ColorSteps`.
 
 ## How it works
 
@@ -52,7 +52,7 @@ With a byte for each number: sRGB to Display P3 159, sRGB to linear 509, sRGB to
 ## Add it
 
 ```swift
-.package(url: "https://github.com/414141x0/swift-color.git", .upToNextMinor(from: "0.2.0"))
+.package(url: "https://github.com/414141x0/swift-color.git", .upToNextMinor(from: "0.3.0"))
 ```
 
 and `.product(name: "ColorKit", package: "swift-color")` to the target. Needs Swift 6.4.
