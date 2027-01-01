@@ -52,7 +52,7 @@ With a byte for each number: sRGB to Display P3 159, sRGB to linear 509, sRGB to
 ## Add it
 
 ```swift
-.package(url: "https://github.com/414141x0/swift-color.git", .upToNextMinor(from: "0.3.0"))
+.package(url: "https://github.com/414141x0/swift-color.git", .upToNextMinor(from: "0.4.0"))
 ```
 
 and `.product(name: "ColorKit", package: "swift-color")` to the target. Needs Swift 6.4.
