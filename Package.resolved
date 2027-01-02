@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/414141x0/swift-gpu.git",
       "state" : {
-        "revision" : "84b194ba9af3fdd94f413a03b7c30a4f606efd3e",
-        "version" : "0.8.1"
+        "revision" : "f4fa433df191144ab42c89b50b137fac29116f9d",
+        "version" : "0.8.2"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/414141x0/swift-shaders.git",
       "state" : {
-        "revision" : "59f4bbd5e7ddf757e2a650f70e386bbb0a32eb5e",
-        "version" : "0.2.1"
+        "revision" : "833a29f5bc7f943cb6be7f2fafb918218d85f7ac",
+        "version" : "0.2.2"
       }
     },
     {
